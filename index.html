@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>山东IT岗位数据分析</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: #0a1628;
+        color: #fff;
+        font-family: "Microsoft YaHei", sans-serif;
+        min-height: 100vh;
+      }
+      .header {
+        text-align: center;
+        padding: 25px;
+        font-size: 26px;
+        letter-spacing: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(0, 212, 255, 0.1),
+          transparent
+        );
+        border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+      }
+      .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+      }
+      .chart {
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+      }
+      #chart1 {
+        width: 48%;
+        height: 320px;
+      }
+      #chart2 {
+        width: 48%;
+        height: 320px;
+      }
+      #chart3 {
+        width: 98%;
+        height: 380px;
+      }
+      .loading {
+        text-align: center;
+        padding-top: 100px;
+        color: #00d4ff;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">山东IT岗位数据可视化大屏</div>
+    <div class="container">
+      <div id="chart1" class="chart"><div class="loading">加载中...</div></div>
+      <div id="chart2" class="chart"><div class="loading">加载中...</div></div>
+      <div id="chart3" class="chart"><div class="loading">加载中...</div></div>
+    </div>
+
+    <script>
+      // 数据直接内嵌，零依赖，双击就能打开
+      const data = [
+        {
+          city: "济南",
+          job: "前端开发",
+          salary_min: 6,
+          salary_max: 12,
+          company_size: "100-499人",
+          skills: ["Vue", "JavaScript", "CSS"],
+        },
+        {
+          city: "济南",
+          job: "前端开发",
+          salary_min: 5,
+          salary_max: 10,
+          company_size: "20-99人",
+          skills: ["React", "TypeScript"],
+        },
+        {
+          city: "济南",
+          job: "数据分析师",
+          salary_min: 7,
+          salary_max: 14,
+          company_size: "500人以上",
+          skills: ["Python", "SQL", "Excel"],
+        },
+        {
+          city: "济南",
+          job: "Python工程师",
+          salary_min: 8,
+          salary_max: 16,
+          company_size: "100-499人",
+          skills: ["Python", "Django", "MySQL"],
+        },
+        {
+          city: "济南",
+          job: "前端开发",
+          salary_min: 4,
+          salary_max: 8,
+          company_size: "0-20人",
+          skills: ["HTML", "CSS", "JavaScript"],
+        },
+        {
+          city: "济南",
+          job: "UI设计师",
+          salary_min: 5,
+          salary_max: 9,
+          company_size: "20-99人",
+          skills: ["Figma", "PS"],
+        },
+        {
+          city: "徐州",
+          job: "前端开发",
+          salary_min: 4,
+          salary_max: 8,
+          company_size: "20-99人",
+          skills: ["Vue", "JavaScript"],
+        },
+        {
+          city: "徐州",
+          job: "数据分析师",
+          salary_min: 5,
+          salary_max: 10,
+          company_size: "100-499人",
+          skills: ["Python", "SQL"],
+        },
+        {
+          city: "徐州",
+          job: "测试工程师",
+          salary_min: 4,
+          salary_max: 7,
+          company_size: "20-99人",
+          skills: ["Selenium", "Python"],
+        },
+        {
+          city: "徐州",
+          job: "前端开发",
+          salary_min: 3,
+          salary_max: 6,
+          company_size: "0-20人",
+          skills: ["HTML", "CSS"],
+        },
+        {
+          city: "青岛",
+          job: "前端开发",
+          salary_min: 6,
+          salary_max: 13,
+          company_size: "100-499人",
+          skills: ["Vue", "React", "Node.js"],
+        },
+        {
+          city: "青岛",
+          job: "Python工程师",
+          salary_min: 9,
+          salary_max: 18,
+          company_size: "500人以上",
+          skills: ["Python", "Go", "Docker"],
+        },
+        {
+          city: "青岛",
+          job: "数据分析师",
+          salary_min: 7,
+          salary_max: 15,
+          company_size: "100-499人",
+          skills: ["Python", "SQL", "Tableau"],
+        },
+        {
+          city: "青岛",
+          job: "前端开发",
+          salary_min: 5,
+          salary_max: 11,
+          company_size: "20-99人",
+          skills: ["Vue", "TypeScript"],
+        },
+        {
+          city: "枣庄",
+          job: "前端开发",
+          salary_min: 3,
+          salary_max: 6,
+          company_size: "0-20人",
+          skills: ["HTML", "JavaScript"],
+        },
+        {
+          city: "枣庄",
+          job: "测试工程师",
+          salary_min: 3,
+          salary_max: 5,
+          company_size: "0-20人",
+          skills: ["Python", "Selenium"],
+        },
+        {
+          city: "临沂",
+          job: "前端开发",
+          salary_min: 4,
+          salary_max: 9,
+          company_size: "20-99人",
+          skills: ["Vue", "JavaScript"],
+        },
+        {
+          city: "临沂",
+          job: "数据分析师",
+          salary_min: 5,
+          salary_max: 8,
+          company_size: "20-99人",
+          skills: ["Excel", "SQL"],
+        },
+        {
+          city: "潍坊",
+          job: "前端开发",
+          salary_min: 5,
+          salary_max: 10,
+          company_size: "100-499人",
+          skills: ["Vue", "React"],
+        },
+        {
+          city: "烟台",
+          job: "Python工程师",
+          salary_min: 7,
+          salary_max: 14,
+          company_size: "100-499人",
+          skills: ["Python", "Flask", "MySQL"],
+        },
+        {
+          city: "济南",
+          job: "前端开发",
+          salary_min: 7,
+          salary_max: 13,
+          company_size: "500人以上",
+          skills: ["Vue", "React", "Webpack"],
+        },
+        {
+          city: "济南",
+          job: "数据分析师",
+          salary_min: 6,
+          salary_max: 11,
+          company_size: "20-99人",
+          skills: ["Python", "Pandas", "SQL"],
+        },
+        {
+          city: "徐州",
+          job: "前端开发",
+          salary_min: 5,
+          salary_max: 9,
+          company_size: "100-499人",
+          skills: ["Vue", "JavaScript", "CSS"],
+        },
+        {
+          city: "青岛",
+          job: "前端开发",
+          salary_min: 8,
+          salary_max: 16,
+          company_size: "500人以上",
+          skills: ["React", "TypeScript", "Node.js"],
+        },
+        {
+          city: "济南",
+          job: "Python工程师",
+          salary_min: 9,
+          salary_max: 17,
+          company_size: "100-499人",
+          skills: ["Python", "Django", "Redis"],
+        },
+      ];
+
+      // 图1：城市岗位数量
+      const cityCount = {};
+      data.forEach((d) => (cityCount[d.city] = (cityCount[d.city] || 0) + 1));
+
+      echarts.init(document.getElementById("chart1")).setOption({
+        title: {
+          text: "各城市岗位数量",
+          textStyle: { color: "#fff", fontSize: 16 },
+          left: "center",
+          top: 10,
+        },
+        tooltip: { trigger: "axis" },
+        grid: { left: "15%", right: "10%", bottom: "15%", top: "20%" },
+        xAxis: {
+          type: "category",
+          data: Object.keys(cityCount),
+          axisLabel: { color: "#aaa", fontSize: 12 },
+          axisLine: { lineStyle: { color: "#333" } },
+        },
+        yAxis: {
+          axisLabel: { color: "#aaa" },
+          axisLine: { lineStyle: { color: "#333" } },
+          splitLine: { lineStyle: { color: "#1a2a3a" } },
+        },
+        series: [
+          {
+            type: "bar",
+            data: Object.values(cityCount),
+            barWidth: "50%",
+            itemStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: "#00d4ff" },
+                { offset: 1, color: "#0066ff" },
+              ]),
+              borderRadius: [6, 6, 0, 0],
+            },
+            label: {
+              show: true,
+              position: "top",
+              color: "#00d4ff",
+              fontSize: 14,
+              fontWeight: "bold",
+            },
+          },
+        ],
+      });
+
+      // 图2：公司规模分布
+      const sizeCount = {};
+      data.forEach(
+        (d) =>
+          (sizeCount[d.company_size] = (sizeCount[d.company_size] || 0) + 1),
+      );
+
+      echarts.init(document.getElementById("chart2")).setOption({
+        title: {
+          text: "公司规模分布",
+          textStyle: { color: "#fff", fontSize: 16 },
+          left: "center",
+          top: 10,
+        },
+        tooltip: { trigger: "item", formatter: "{b}: {c} ({d}%)" },
+        legend: { bottom: 10, textStyle: { color: "#aaa" } },
+        series: [
+          {
+            type: "pie",
+            radius: ["40%", "70%"],
+            center: ["50%", "55%"],
+            data: Object.entries(sizeCount).map(([k, v]) => ({
+              name: k,
+              value: v,
+            })),
+            label: { color: "#fff", fontSize: 12 },
+            itemStyle: {
+              borderRadius: 8,
+              borderColor: "#0a1628",
+              borderWidth: 2,
+            },
+            color: ["#00d4ff", "#0066ff", "#ff6b6b", "#ffd93d"],
+          },
+        ],
+      });
+
+      // 图3：各岗位平均薪资
+      const jobSalaries = {};
+      data.forEach((d) => {
+        if (!jobSalaries[d.job]) jobSalaries[d.job] = [];
+        jobSalaries[d.job].push((d.salary_min + d.salary_max) / 2);
+      });
+
+      const jobNames = Object.keys(jobSalaries);
+      const jobAvgs = jobNames.map((job) => {
+        const arr = jobSalaries[job];
+        return (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(1);
+      });
+
+      echarts.init(document.getElementById("chart3")).setOption({
+        title: {
+          text: "各岗位平均薪资（K）",
+          textStyle: { color: "#fff", fontSize: 16 },
+          left: "center",
+          top: 10,
+        },
+        tooltip: { trigger: "axis", axisPointer: { type: "shadow" } },
+        grid: { left: "10%", right: "10%", bottom: "10%", top: "20%" },
+        xAxis: {
+          type: "category",
+          data: jobNames,
+          axisLabel: { color: "#aaa", fontSize: 12 },
+          axisLine: { lineStyle: { color: "#333" } },
+        },
+        yAxis: {
+          name: "薪资(K)",
+          nameTextStyle: { color: "#aaa" },
+          axisLabel: { color: "#aaa" },
+          axisLine: { lineStyle: { color: "#333" } },
+          splitLine: { lineStyle: { color: "#1a2a3a" } },
+        },
+        series: [
+          {
+            type: "bar",
+            data: jobAvgs,
+            barWidth: "40%",
+            itemStyle: {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: "#ff6b6b" },
+                { offset: 1, color: "#ee5a5a" },
+              ]),
+              borderRadius: [6, 6, 0, 0],
+            },
+            label: {
+              show: true,
+              position: "top",
+              color: "#ff6b6b",
+              fontSize: 14,
+              fontWeight: "bold",
+            },
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
